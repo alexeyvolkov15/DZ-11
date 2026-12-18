@@ -53,7 +53,6 @@ class BankAccount
 
     private Queue transactions = new Queue();
 
-    // Свойство только для чтения
     public int Number
     {
         get { return number; }
@@ -64,14 +63,12 @@ class BankAccount
         get { return balance; }
     }
 
-    // Свойство только для чтения и записи
     public Type AccountType
     {
         get { return type; }
         set { type = value; }
     }
 
-    // Свойство владельца счёта
     public string Holder
     {
         get { return holder; }
@@ -110,6 +107,16 @@ class BankAccount
         GenerateNumber();
         this.balance = balance >= 0 ? balance : 0;
         this.type = type;
+    }
+    
+    // Индексатор для доступа к операциям по индексу
+    public BankTransaction this[int index]
+    {
+        get
+        {
+            BankTransaction[] array = transactions.ToArray() as BankTransaction[];
+            return array[index];
+        }
     }
 
     public void Deposit(int sum)
@@ -225,6 +232,13 @@ class Program
 
         Console.WriteLine("Перевод денег:");
         account2.Transfer(account1, 1000);
+
+        //проверка индексатора
+        Console.WriteLine("Первая операция:");
+        Console.WriteLine(account1[0]);
+
+        Console.WriteLine("Вторая операция:");
+        Console.WriteLine(account1[1]);
 
         Console.WriteLine("После операций:");
 
